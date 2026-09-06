@@ -8,6 +8,7 @@ import { useKeyboard } from '../hooks/useKeyboard'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { Kbd } from '../components/Kbd'
 import { plural } from '../lib/format'
+import { answersMatch, normalizeAnswer as normalize } from '../lib/answers'
 import { NotFound } from './NotFound'
 
 type QuestionKind = 'choice' | 'typed'
@@ -31,27 +32,6 @@ interface Answered {
   given: string
   correct: boolean
   overridden: boolean
-}
-
-function normalize(text: string): string {
-  return text
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/\([^)]*\)/g, '')
-    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-}
-
-function answersMatch(given: string, expected: string): boolean {
-  const a = normalize(given)
-  if (!a) return false
-  if (a === normalize(expected)) return true
-  // Accept any single alternative when the answer lists several (e.g. "sea / ocean").
-  return expected
-    .split(/\s*[/;]\s*|\s+or\s+/i)
-    .some((alt) => alt.trim().length > 0 && normalize(alt) === a)
 }
 
 function buildQuestions(cards: Card[], kindSetting: KindSetting, promptSetting: PromptSetting, count: number): Question[] {
