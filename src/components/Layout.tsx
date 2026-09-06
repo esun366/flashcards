@@ -11,6 +11,7 @@ export function Layout({ children }: { children: ReactNode }) {
         </Link>
         <nav className="nav-links">
           <NavLink to="/" end>Subjects</NavLink>
+          <NavLink to="/generate">Generate from notes</NavLink>
           <NavLink to="/settings">Settings</NavLink>
         </nav>
       </header>

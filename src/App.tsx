@@ -9,7 +9,10 @@ import { QuizPage } from "./pages/QuizPage";
 import { SubjectPage } from "./pages/SubjectPage";
 import { SubjectsPage } from "./pages/SubjectsPage";
 
-// The generator settings load only when visited.
+// The question generator and its settings load only when visited.
+const GeneratePage = lazy(() =>
+  import("./pages/GeneratePage").then((m) => ({ default: m.GeneratePage })),
+);
 const SettingsPage = lazy(() =>
   import("./pages/SettingsPage").then((m) => ({ default: m.SettingsPage })),
 );
@@ -29,6 +32,7 @@ export default function App() {
             />
             <Route path="/decks/:deckId/learn" element={<LearnPage />} />
             <Route path="/decks/:deckId/quiz" element={<QuizPage />} />
+            <Route path="/generate" element={<GeneratePage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

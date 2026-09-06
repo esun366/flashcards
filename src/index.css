@@ -373,6 +373,13 @@ select {
   flex: 1;
 }
 
+.field > .input,
+.field > .inline-form,
+.field > .choice-edit-list {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
 .field-label {
   font-size: 0.82rem;
   font-weight: 600;
@@ -1259,6 +1266,92 @@ code {
 
 select.input {
   appearance: auto;
+}
+
+/* ---------- Generate from notes ---------- */
+
+.notes-textarea {
+  font-size: 0.95rem;
+  min-height: 200px;
+}
+
+.generate-options {
+  margin-top: 4px;
+}
+
+.generate-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.question-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.question-card.excluded {
+  opacity: 0.55;
+}
+
+.question-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.question-num {
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.choice-edit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.choice-edit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.choice-edit .input {
+  flex: 1;
+}
+
+.self-start {
+  align-self: flex-start;
 }
 
 /* ---------- Responsive ---------- */
