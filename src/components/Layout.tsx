@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
@@ -9,6 +9,10 @@ export function Layout({ children }: { children: ReactNode }) {
           <span className="brand-mark" aria-hidden="true" />
           Flashcards
         </Link>
+        <nav className="nav-links">
+          <NavLink to="/" end>Subjects</NavLink>
+          <NavLink to="/settings">Settings</NavLink>
+        </nav>
       </header>
       <main className="app-main">{children}</main>
     </div>
