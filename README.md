@@ -38,6 +38,23 @@ preview` (serve the build), `npm run lint`.
 - **Stats.** Per-deck known / learning / new counts, accuracy, cards due for
   review, and a session history.
 
+## Generate questions from notes
+
+"Generate from notes" (in the header, or from any deck page) takes plain-text
+class notes and produces multiple-choice and short-answer questions. You can
+edit them, take them as a test, and turn any of them into cards in a deck.
+
+This is the one feature that needs a language model. It uses a local model
+through [Ollama](https://ollama.com), so nothing leaves your machine:
+
+1. Install Ollama and pull a model, e.g. `ollama pull llama3.1` (any instruct
+   model works; larger models write better questions).
+2. Open **Settings** in the app, check the connection, and pick the model.
+
+Ollama accepts requests from localhost by default. If you serve this app from
+a different host, set `OLLAMA_ORIGINS` to that origin when starting Ollama.
+Very long notes (over 60,000 characters) are refused; split them up.
+
 ## Where the data lives
 
 In the browser's IndexedDB for this origin. Clearing site data removes it, so
@@ -53,6 +70,7 @@ not something this version does.
 
 ```
 src/
+  ai/          notes-to-questions: settings, prompt, output schema, providers
   db/          Dexie schema, seed data, study-state logic, data helpers
   lib/         import/export parsing, backup, image resizing, formatting
   hooks/       live deck data, keyboard shortcuts

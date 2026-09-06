@@ -77,6 +77,7 @@ export function DeckPage() {
           <button className={`tab ${tab === 'add' ? 'active' : ''}`} onClick={() => setTab('add')}>Add card</button>
           <button className={`tab ${tab === 'import' ? 'active' : ''}`} onClick={() => setTab('import')}>Import</button>
           <span className="tabs-spacer" />
+          <Link className="btn btn-ghost btn-sm" to={`/generate?deck=${deckId}`}>Generate from notes…</Link>
           <button className="btn btn-ghost btn-sm" onClick={handleExport} disabled={cards.length === 0}>
             Export CSV
           </button>
